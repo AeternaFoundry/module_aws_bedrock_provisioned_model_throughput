@@ -7,5 +7,12 @@ resource "aws_bedrock_provisioned_model_throughput" "bedrock_provisioned_model_t
   commitment_duration    = each.value.commitment_duration
   region                 = each.value.region
   tags                   = each.value.tags
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+    }
+  }
 }
 
